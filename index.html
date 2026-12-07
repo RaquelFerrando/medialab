@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raquel Ferrando Tarazona</title>
+<meta name="description" content="Portfolio of Raquel Ferrando Tarazona: simulations of urban mobility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav band" aria-label="Sections">
+  <a class="nav-name" href="#top">Raquel Ferrando Tarazona</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="top" class="band intro">
+  <div class="intro-name">
+    <h1>Raquel Ferrando Tarazona</h1>
+    <p class="tagline">Urban mobility, mobile networks and LLMs</p>
+    <ul class="links">
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=qPARtm8AAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://github.com/RaquelFerrando">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/raquel-ferrando-tarazona/">LinkedIn</a></li>
+      <li><a href="mailto:raquel26@mit.edu">Email</a></li>
+    </ul>
+  </div>
+  <div id="about" class="intro-about">
+    <p>I am a telecommunications engineer from the Universidad Politécnica de Madrid, with training in machine learning. I am a visiting student in the City Science group at the MIT Media Lab and a "la Caixa" Postgraduate Fellow.</p>
+    <p>I have worked on the evaluation of large language models and on the analysis of commercial mobile networks.</p>
+    <p class="thread">At City Science I bring both to agent-based simulations of urban mobility: language models to make simulated human behavior more realistic, mobile phone data to validate it against the real city.</p>
+  </div>
+</header>
+
+<figure class="hero">
+  <canvas id="hex" aria-hidden="true"></canvas>
+  <figcaption class="band"><p>People moving across a grid of mobile network cells. Each cell warms as agents pass through it. An illustration, not data.</p></figcaption>
+</figure>
+
+<main id="work">
+  <nav class="band work-index" aria-labelledby="work-h">
+    <h2 id="work-h">Work</h2>
+    <ol>
+      <li><a href="#proj-mobility"><span class="wi-n">01</span><span class="wi-t">Simulating daily mobility with little local data</span><span class="wi-m">MIT Media Lab · 2026–</span></a></li>
+      <li><a href="#proj-modes"><span class="wi-n">02</span><span class="wi-t">LLM agents choosing how to travel</span><span class="wi-m">MIT Media Lab · 2026</span></a></li>
+      <li><a href="#proj-ran"><span class="wi-n">03</span><span class="wi-t">Assessing RAN configuration changes at scale</span><span class="wi-m">UPM with Telefónica · 2025–2026</span></a></li>
+      <li><a href="#proj-tokenizers"><span class="wi-n">04</span><span class="wi-t">Conversation-optimized tokenizers for LLMs</span><span class="wi-m">UPM · 2024–2025</span></a></li>
+    </ol>
+  </nav>
+
+  <section id="proj-mobility" class="band featured" aria-labelledby="p1">
+    <p class="kicker">City Science · Current work</p>
+    <h2 id="p1"><span>Simulating daily mobility with little local data</span></h2>
+    <p class="meta">MIT Media Lab, City Science group · Sep 2026 – present</p>
+
+    <div class="lead">
+      <p class="question">How much local data do we need to simulate credible daily mobility?</p>
+      <p>I built a pipeline that simulates a day of travel for a synthetic population of Manhattan: who lives there, what they do during the day, where they go and how they travel. At each step I compare classical models with approaches based on LLMs, and I measure how much each part of the simulation improves as more local data is used.</p>
+      <p>The map below shows one part of that day: where people go to eat, shop, for recreation, errands and visits. Here the simulated destinations come from a gravity model (people are more likely to go to places that are close and offer more options) fitted on the trips of only 100 people, and are compared with observed Replica trips of other households.</p>
+    </div>
+
+    <figure class="fig-main viz" id="flows">
+      <div class="viz-head">
+        <h3 class="viz-title">Trips between Manhattan's community districts</h3>
+      </div>
+      <div class="viz-grid">
+        <div class="fl-left">
+          <div class="fl-toggle" role="group" aria-label="Data source">
+            <button type="button" data-src="real" aria-pressed="true">Observed</button>
+            <button type="button" data-src="agents" aria-pressed="false">Simulated</button>
+          </div>
+          <div class="fl-map"></div>
+        </div>
+        <div class="viz-side">
+          <p class="fl-read">Switch between observed and simulated trips. Hover or tap a district to see where its trips go.</p>
+          <div class="fl-legend">
+            <p class="fl-count" aria-live="polite"></p>
+            <p class="fl-key"><span class="k-line">Trips between two districts</span><span class="k-self">Trips inside one district</span></p>
+          </div>
+          <div class="fl-info" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption>Trips to eat, shop, for recreation, errands and visits. Line width and circle area: share of all trips. Pairs under 0.5% are not drawn. Preliminary result, from a 1% sample of Replica trips and 1,000 simulated agents.</figcaption>
+    </figure>
+
+    <!-- Cambridge transfer block, hidden for now (7 Dec): restore by removing this comment wrapper.
+    <div class="lead lead-2">
+      <p>Does the method transfer to other cities? I simulated Cambridge, MA, with the same destination model fitted in two ways: on the trips of 100 people from Cambridge, and on the trips of 100 people from Manhattan, carried over as it is.</p>
+    </div>
+
+    <figure class="fig-main viz" id="transfer">
+      <div class="viz-head">
+        <h3 class="viz-title">Cambridge: where trips end</h3>
+      </div>
+      <div class="viz-grid">
+        <div class="fl-left">
+          <div class="fl-toggle" role="group" aria-label="Data source">
+            <button type="button" data-src="real" aria-pressed="true">Observed</button>
+            <button type="button" data-src="fitted" aria-pressed="false">Fitted on 100 Cambridge people</button>
+            <button type="button" data-src="transferred" aria-pressed="false">Fitted on 100 Manhattan people</button>
+          </div>
+          <div class="tr-map"></div>
+        </div>
+        <div class="viz-side">
+          <p class="fl-read">Switch between observed trips and the two models. Hover or tap a neighbourhood to compare them.</p>
+          <p class="fl-key tr-key"></p>
+          <div class="tr-stay-block">
+            <h4 class="tr-h">Trips that stay in their municipality</h4>
+            <div class="tr-stay"></div>
+          </div>
+          <div class="fl-info tr-info" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption>Trips to eat, shop, for recreation, errands and visits. Circle area: share of all trips that end in the neighbourhood. Observed: Replica trips. Preliminary result.</figcaption>
+    </figure>
+    -->
+    <p class="paper-note">Paper in preparation.</p>
+
+  </section>
+
+  <section id="proj-modes" class="band featured featured-2" aria-labelledby="p1b">
+    <p class="kicker">City Science</p>
+    <h2 id="p1b"><span>LLM agents choosing how to travel</span></h2>
+    <p class="meta">MIT Media Lab, City Science group · Oct 2026</p>
+
+    <div class="lead">
+      <p>I reproduced Preference Chain (<a href="https://arxiv.org/abs/2508.16172">arXiv:2508.16172</a>) for Manhattan. An LLM (Qwen3 8B) plans the day of each of 1,000 agents and chooses the mode of every trip, starting from the choices of similar people in a sample of Replica trips. The share of trips by mode is close to Replica's.</p>
+    </div>
+
+    <figure class="fig-main viz" id="modes">
+      <div class="viz-head">
+        <h3 class="viz-title">A simulated day in Manhattan, by mode</h3>
+      </div>
+      <div class="viz-grid">
+        <div class="fl-left">
+          <div class="md-controls"><button type="button" class="md-play" aria-pressed="true">Pause</button><span class="md-clock" aria-hidden="true">08:00</span></div>
+          <div class="md-map" role="img" aria-label="Animation of the simulated agents moving along Manhattan's streets over one day, coloured by mode"><canvas class="md-base"></canvas><canvas class="md-top"></canvas></div>
+        </div>
+        <div class="viz-side">
+          <p class="fl-read">Each dot is an agent on a trip. Hover or tap a mode to follow only its trips.</p>
+          <p class="fl-key"><span class="k-real">Observed (Replica)</span><span>Simulated, in the colour of each mode</span></p>
+          <div class="md-rows"></div>
+        </div>
+      </div>
+      <figcaption>To keep this version simple, only trips that start and end in Manhattan are simulated. Share of all trips by mode. Car or taxi includes passengers and ride-hailing; bike and other are shown together. KL divergence between the simulated and observed shares: 0.04.</figcaption>
+    </figure>
+  </section>
+
+  <section id="proj-ran" class="band featured featured-2" aria-labelledby="p2">
+    <p class="kicker">Telefónica</p>
+    <h2 id="p2"><span>Assessing RAN configuration changes at scale</span></h2>
+    <p class="meta">Universidad Politécnica de Madrid with Telefónica · Sep 2025 – Jul 2026</p>
+
+    <div class="lead">
+      <p>How do configuration changes in the radio access network affect performance across thousands of cells in commercial LTE/5G networks? I built a scalable framework that quantifies KPI changes, validated on cases from Telefónica's RAN optimization engineers. The methods are now being integrated into production.</p>
+      <p>Below, one configuration change in a commercial LTE network, seen across 1,855 cells. A cell is the area one antenna serves on one frequency band.</p>
+    </div>
+
+    <figure class="fig-main viz" id="cells">
+      <div class="viz-head">
+        <h3 class="viz-title">Cells grouped by how they reacted</h3>
+      </div>
+      <div class="viz-grid">
+        <div class="fl-left">
+          <div class="fl-toggle" role="group" aria-label="Grouping">
+            <button type="button" data-step="0" aria-pressed="true">Every cell</button>
+            <button type="button" data-step="1" aria-pressed="false">Two groups</button>
+            <button type="button" data-step="2" aria-pressed="false">Three groups</button>
+          </div>
+          <div class="rc-plot" role="img" aria-label="Scatter plot of 1,855 cells placed by how they responded to the change">
+            <canvas></canvas>
+            <span class="rc-ax rc-y">↑ quiet hours gained more than peak hours</span>
+            <span class="rc-ax rc-yb">↓ peak hours gained more than quiet hours</span>
+            <span class="rc-ax rc-x"><span>← fewer connections</span><span>more connections →</span></span>
+          </div>
+        </div>
+        <div class="viz-side">
+          <p class="fl-read rc-read" aria-live="polite"></p>
+          <div class="rc-cards"></div>
+          <p class="fl-note rc-note"></p>
+        </div>
+      </div>
+      <figcaption>Each dot is one cell, placed by the first two principal components of its 155 before/after effect sizes (Cohen's d), on a signed-log scale. The horizontal axis explains 74% of the variance, the vertical one 7%. Groups from k-means; silhouette measures how well separated they are, from −1 to 1.</figcaption>
+    </figure>
+
+    <figure class="fig-main viz" id="links">
+      <div class="viz-head">
+        <h3 class="viz-title">Measurements that change together</h3>
+      </div>
+      <div class="viz-grid rl-grid">
+        <div class="fl-left">
+          <svg class="rl-svg" viewBox="0 0 1000 660" role="img" aria-label="Graph of cell measurements, linked when their changes come together"></svg>
+          <p class="fl-key rl-key"><span class="k-same">Same direction</span><span class="k-opp">Opposite directions</span><span class="k-var">One changed in variability</span><span>Bigger dot: more cells changed</span></p>
+        </div>
+        <div class="viz-side">
+          <p class="fl-read">Each dot is something measured in a cell. Two dots are linked when, across the cells that changed, one shift almost always came with the other.</p>
+          <div class="rl-controls">
+            <label>Confidence: in at least <b class="rl-conf-v"></b> of the cells where one changed, the other did too<input class="rl-range rl-conf" type="range" min="50" max="99" value="90" step="1"></label>
+            <label>Support: the pattern appears in at least <b class="rl-sup-v"></b><input class="rl-range rl-sup" type="range" step="1"></label>
+          </div>
+          <div class="rl-legend"></div>
+          <div class="fl-info rl-panel" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption>Association rules between KPI changes in 1,855 cells, before and after a configuration change in a commercial LTE network. Line width: number of cells where the pattern appears.</figcaption>
+    </figure>
+
+  </section>
+
+  <section id="proj-tokenizers" class="band featured featured-2" aria-labelledby="p3">
+    <p class="kicker">UPM</p>
+    <h2 id="p3"><span>Conversation-optimized tokenizers for LLMs</span></h2>
+    <p class="meta">Universidad Politécnica de Madrid, Prof. Pedro Reviriego's group · Feb 2024 – Jun 2025</p>
+
+    <div class="lead">
+      <p>A large language model reads and writes text as tokens: words or pieces of words from a fixed vocabulary. Every token costs computation, time and energy, so a vocabulary that needs fewer tokens for the same text makes the model cheaper to run. These vocabularies are learned from the text the model is trained on, mostly web pages, books and documents. Yet one of the main uses of LLMs is chatbots, and conversations are a different kind of text.</p>
+      <p>I retrained the tokenizers of six open LLMs on real chatbot conversations (LMSYS-Chat-1M) and measured how many tokens they need on held-out conversations and on web text.</p>
+    </div>
+
+    <figure class="fig-main viz" id="tk-fert">
+      <div class="viz-head"><h3 class="viz-title">Tokens per word, on web text and on conversations</h3></div>
+      <div class="viz-grid">
+        <div class="fl-left tk-left">
+          <p class="fl-key tk-key"><span class="k-tk-web">Web text (C4)</span><span class="k-tk-conv">Chatbot conversations (LMSYS)</span></p>
+          <div class="tk-rows"></div>
+        </div>
+        <div class="viz-side"><div class="fl-info tk-info" aria-live="polite"></div></div>
+      </div>
+      <figcaption>English text only. Fewer tokens per word is better.</figcaption>
+    </figure>
+
+    <figure class="fig-main viz" id="tk-change">
+      <div class="viz-head"><h3 class="viz-title">Change in token count with the tokenizer retrained on conversations</h3></div>
+      <div class="viz-grid">
+        <div class="fl-left tk-left">
+          <div class="fl-toggle" role="group" aria-label="Text measured">
+            <button type="button" data-src="conversations" aria-pressed="true">Conversations</button>
+            <button type="button" data-src="web" aria-pressed="false">Web text (C4)</button>
+          </div>
+          <div class="tk-rows"></div>
+        </div>
+        <div class="viz-side"><div class="fl-info tk-info" aria-live="polite"></div></div>
+      </div>
+      <figcaption>Same vocabulary size as the original tokenizer. Conversations: 20% of LMSYS-Chat-1M held out from retraining. For Mistral and Gemma part of the reduction comes from how the retrained tokenizer handles whitespace.</figcaption>
+    </figure>
+
+    <figure class="fig-main viz" id="tk-lang">
+      <div class="viz-head"><h3 class="viz-title">By language</h3></div>
+      <div class="viz-grid">
+        <div class="fl-left tk-left"><div class="tk-grid"></div></div>
+        <div class="viz-side"><div class="fl-info tk-info" aria-live="polite"></div></div>
+      </div>
+      <figcaption>The ten most common languages of the conversational test set, each with over 1,000 conversations.</figcaption>
+    </figure>
+
+    <p class="paper-note">In a small test, two 250M-parameter models trained with the original and the optimized Mistral tokenizer took the same training time and showed no significant difference on LAMBADA (p = 0.13); bits per byte on conversations rose by 2%.</p>
+    <p class="paper-note">Paper under review at the IEEE Journal of Selected Topics in Signal Processing. <a href="https://arxiv.org/abs/2506.18674">Preprint (arXiv:2506.18674)</a> · <a href="https://github.com/RaquelFerrando/conversational_tokenizers">Code and data</a></p>
+  </section>
+
+  <section id="publications" class="band pubs" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Publications</h2>
+    <ol>
+      <li><span class="year">Under review</span><div><strong>R. Ferrando</strong>, C. Arriaga, J. Conde, et al. "Is There a Case for Conversation Optimized Tokenizers in Large Language Models?" <em>IEEE Journal of Selected Topics in Signal Processing</em>, under review. <a href="https://arxiv.org/abs/2506.18674">arXiv:2506.18674</a></div></li>
+      <li><span class="year">2026</span><div>T. Fu, <strong>R. Ferrando</strong>, J. Conde, et al. "When Do Large Language Models (LLMs) Struggle to Count Letters?" <em>ACM Trans. Intelligent Systems and Technology</em>, vol. 17, no. 5, 2026. <a href="https://doi.org/10.1145/3818606">DOI</a></div></li>
+      <li><span class="year">2026</span><div>H. Bartle, <strong>R. Ferrando</strong>, A. Skrivervik. "Revisiting 2D Frequency Scanning Arrays for Low-Complexity 3D Positioning in Spacecraft and IoT Applications." <em>European Conference on Antennas and Propagation (EuCAP)</em>, 2026. <a href="https://doi.org/10.23919/EuCAP68105.2026.11612084">DOI</a></div></li>
+      <li><span class="year">2025</span><div>M. Mayor-Rocher, N. Melero, E. Merino-Gómez, M. González, <strong>R. Ferrando</strong>, et al. "TELEIA: A Spanish Language Dataset for Evaluating Artificial Intelligence Models." <em>Data in Brief</em>, vol. 59, 2025. <a href="https://doi.org/10.1016/j.dib.2025.111437">DOI</a></div></li>
+      <li><span class="year">2024</span><div>J. Conde, M. González, N. Melero, <strong>R. Ferrando</strong>, et al. "Open Conversational LLMs Do Not Know Most Spanish Words." <em>Procesamiento del Lenguaje Natural</em>, no. 73, 2024. <a href="https://arxiv.org/abs/2403.15491">arXiv:2403.15491</a></div></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer id="contact" class="band foot">
+  <ul class="foot-mail">
+    <li><span>MIT</span><a href="mailto:raquel26@mit.edu">raquel26@mit.edu</a></li>
+    <li><span>UPM</span><a href="mailto:raquel.ferrando@alumnos.upm.es">raquel.ferrando@alumnos.upm.es</a></li>
+    <li><span>Personal</span><a href="mailto:raquelferrandotarazona@gmail.com">raquelferrandotarazona@gmail.com</a></li>
+  </ul>
+  <ul class="links">
+    <li><a href="https://github.com/RaquelFerrando">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/raquel-ferrando-tarazona/">LinkedIn</a></li>
+    <li><a href="https://scholar.google.com/citations?user=qPARtm8AAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="cv.pdf">CV</a></li>
+  </ul>
+  <p class="small">Raquel Ferrando Tarazona · MIT Media Lab, City Science</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="data/manhattan_flows.js"></script>
+<script src="charts/flows.js"></script>
+<script src="data/manhattan_basemap.js"></script>
+<script src="data/manhattan_modes.js"></script>
+<script src="charts/modes.js"></script>
+<script src="data/ran_clusters.js"></script>
+<script src="charts/ran_clusters.js"></script>
+<script src="data/ran_links.js"></script>
+<script src="charts/ran_links.js"></script>
+<script src="data/tokenizers.js"></script>
+<script src="charts/tokenizers.js"></script>
+<!-- <script src="data/cambridge_transfer.js"></script>
+<script src="charts/transfer.js"></script> -->
+</body>
+</html>
